@@ -1,0 +1,41 @@
+/*! sedlex.css v2.0.0 · MIT · B = (3+√13)/2 ≈ 3.302776 */
+:root {
+  --b: 3.302776;
+  --sqrt-b: 1.817354;
+  --u: 0.5625rem;
+
+  /* each step × √B, every second step × B */
+  --s-1: calc(var(--u) / var(--sqrt-b));
+  --s-2: var(--u);
+  --s-3: calc(var(--u) * var(--sqrt-b));
+  --s-4: calc(var(--u) * var(--b));
+  --s-5: calc(var(--s-4) * var(--sqrt-b));
+  --s-6: calc(var(--s-4) * var(--b));
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.489 system-ui, sans-serif; } /* ∛B */
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre { margin: 0; }
+h1, h2, h3, h4 { font-size: 1rem; line-height: 1.348; } /* ∜B */
+h1 { font-size: calc(1rem * var(--sqrt-b)); }
+h2 { font-size: 1.348rem; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+input, select, textarea, button { font: inherit; }
+pre { overflow-x: auto; }
+
+/* page width u·B⁴ */
+.container { max-width: calc(var(--s-6) * var(--b) * var(--b)); margin-inline: auto; padding-inline: var(--s-3); }
+
+/* vertical and horizontal rhythm; set --gap to change it */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap, var(--s-3)); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--s-3)); }
+
+/* --gap applies to one level only */
+:where(.stack, .cluster, .bronze) > * { --gap: initial; }
+
+/* the bronze section: B : 1, stacked below u·B^3.5 */
+.bronze { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap, var(--s-4)); }
+@media (min-width: 36.83rem) {
+  .bronze { grid-template-columns: minmax(0, 3.302776fr) minmax(0, 1fr); }
+  .bronze.reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 3.302776fr); }
+}

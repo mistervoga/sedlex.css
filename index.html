@@ -1,108 +1,176 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bronze.css</title>
-<link rel="stylesheet" href="bronze.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A minimal stylesheet built on the bronze ratio.">
+  <title>sedlex.css</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="sedlex.css">
+  <style>
+    /* demo only: layout boxes, navbars, card */
+    .demo > * { border: 1px solid; padding: var(--s-2); }
+    .split { justify-content: space-between; }
+    .center > .cluster { flex: 1; }
+    .center > :last-child { justify-content: end; }
+    .card { max-width: 20rem; padding: var(--s-3); border: 1px solid; }
+  </style>
 </head>
 <body>
-<!-- Demo: only classes from bronze.css. Inline style only where a token itself is shown. -->
-<header class="bg-accent">
-  <div class="container cluster-3 py-2">
-    <b class="text-lg" style="color:#e8e2dc">bronze.css</b>
-    <span class="text-sm" style="color:#c9bfb6">B = (3+√13)/2 = 3.302776 · everything in powers of B</span>
-  </div>
-</header>
+  <main class="container stack" style="--gap: var(--s-6); padding-block: var(--s-5)">
+    <header class="stack">
+      <img src="logo.svg" alt="A rectangle with ratio B : 1, split into three squares and a remainder of the same ratio">
+      <h1>sedlex.css</h1>
+      <p>One ratio, B ≈ 3.303. One stylesheet, four layout classes.</p>
+      <nav class="cluster" aria-label="Sections">
+        <a href="#bronze">Bronze</a>
+        <a href="#cluster">Cluster</a>
+        <a href="#container">Container</a>
+        <a href="#gap">Gap</a>
+        <a href="#elements">Elements</a>
+        <a href="#navbars">Navbars</a>
+        <a href="#card">Card</a>
+      </nav>
+    </header>
 
-<main class="container flow-4 py-4">
+    <section class="stack" id="bronze">
+      <h2>Bronze</h2>
+      <p>Two columns, B : 1. Below 589 px they stack.</p>
+      <div class="bronze demo"><div>B</div><div>1</div></div>
+      <pre><code>&lt;div class="bronze"&gt;…&lt;/div&gt;</code></pre>
+      <p>Add <code>reverse</code> for 1 : B.</p>
+      <div class="bronze reverse demo"><div>1</div><div>B</div></div>
+      <pre><code>&lt;div class="bronze reverse"&gt;…&lt;/div&gt;</code></pre>
+      <p>Nested, the ratio repeats inside itself.</p>
+      <div class="bronze">
+        <div class="bronze demo"><div>B · B</div><div>B · 1</div></div>
+        <div class="stack demo"><div>1</div></div>
+      </div>
+    </section>
 
-  <section class="cols-1 md:cols-b1 gap-x-4 gap-y-3 items-end">
-    <div class="flow-2">
-      <h1>One ratio, every measure</h1>
-      <p class="text-lg text-ink-2 measure">Spacing is u·B<sup>k</sup>, font sizes are 1rem·B<sup>k/4</sup>, and columns, aspect ratios and breakpoints follow B as well. Nothing is chosen freely except the base unit u = 9px.</p>
-    </div>
-    <div class="flow-1 border-l pl-3">
-      <p class="text-sm text-muted uppercase">Derivation</p>
-      <p class="font-mono text-sm">h(3,0) = [3; 3, 3, …]</p>
-      <p class="font-mono text-sm">H<sub>p</sub>(3,0): 3, 10/3, 33/10, 109/33 …</p>
-      <p class="font-mono text-sm">B² = 3B + 1 · B = 3 + 1/B</p>
-    </div>
-  </section>
+    <section class="stack" id="cluster">
+      <h2>Cluster</h2>
+      <p>Children in a row, wrapping when space runs out.</p>
+      <div class="cluster demo">
+        <div>Copper</div><div>Tin</div><div>Bronze</div><div>Brass</div><div>Silver</div><div>Gold</div><div>Iron</div><div>Zinc</div><div>Nickel</div>
+      </div>
+      <pre><code>&lt;div class="cluster"&gt;…&lt;/div&gt;</code></pre>
+    </section>
 
-  <section class="flow-3">
-    <h2>Spacing</h2>
-    <p class="text-ink-2 measure">Whole steps grow by B, half steps by √B. Step 2 is the base unit u.</p>
-    <div class="stack-1 font-mono text-sm tabular">
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-1</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-1)"></i><span class="text-muted">u/B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-1.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-1-5)"></i><span class="text-muted">u/√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-2</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-2)"></i><span class="text-muted">u</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-2.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-2-5)"></i><span class="text-muted">u·√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-3</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-3)"></i><span class="text-muted">u·B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-3.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-3-5)"></i><span class="text-muted">u·B√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-4</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-4)"></i><span class="text-muted">u·B²</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-4.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-4-5)"></i><span class="text-muted">u·B²√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-5)"></i><span class="text-muted">u·B³</span></div>
-    </div>
-  </section>
+    <section class="stack" id="container">
+      <h2>Container</h2>
+      <p>Centres the page, limits it to about 1071 px and keeps space at the edges. This page sits in one.</p>
+      <pre><code>&lt;main class="container"&gt;…&lt;/main&gt;</code></pre>
+    </section>
 
-  <section class="flow-3">
-    <h2>Type</h2>
-    <div class="stack-2">
-      <p class="text-3xl leading-tight">text-3xl · B rem</p>
-      <p class="text-2xl leading-tight">text-2xl · B<sup>¾</sup> rem</p>
-      <p class="text-xl">text-xl · √B rem</p>
-      <p class="text-lg">text-lg · B<sup>¼</sup> rem</p>
-      <p class="text-base">text-base · 1 rem</p>
-      <p class="text-sm">text-sm · B<sup>−¼</sup> rem</p>
-      <p class="text-xs">text-xs · B<sup>−½</sup> rem</p>
-    </div>
-  </section>
+    <section class="stack" id="gap">
+      <h2>Gap</h2>
+      <p>Set <code>--gap</code> on <code>bronze</code>, <code>stack</code> or <code>cluster</code>. It applies to that level only, not to layouts nested inside.</p>
+      <div class="cluster demo" style="--gap: var(--s-1)"><div>s-1</div><div>s-1</div><div>s-1</div></div>
+      <div class="cluster demo"><div>default</div><div>default</div><div>default</div></div>
+      <div class="cluster demo" style="--gap: var(--s-5)"><div>s-5</div><div>s-5</div><div>s-5</div></div>
+      <pre><code>&lt;div class="cluster" style="--gap: var(--s-5)"&gt;…&lt;/div&gt;</code></pre>
+    </section>
 
-  <section class="flow-3">
-    <h2>Grids</h2>
-    <div class="flow-2 font-mono text-sm">
-      <p class="text-muted">cols-b · B : 1</p>
-      <div class="cols-b gap-2"><div class="bg-line p-2">B</div><div class="bg-line p-2">1</div></div>
-      <p class="text-muted">cols-b1 · (B−1) : 1</p>
-      <div class="cols-b1 gap-2"><div class="bg-line p-2">B − 1</div><div class="bg-line p-2">1</div></div>
-      <p class="text-muted">cols-b3 · (B−1) : 1 : 1</p>
-      <div class="cols-b3 gap-2"><div class="bg-line p-2">B − 1</div><div class="bg-line p-2">1</div><div class="bg-line p-2">1</div></div>
-      <p class="text-muted">cols-3b · 1 : 1 : 1 : 1/B, since B = 3 + 1/B</p>
-      <div class="cols-3b gap-2"><div class="bg-line p-2">1</div><div class="bg-line p-2">1</div><div class="bg-line p-2">1</div><div class="bg-line p-2 truncate">1/B</div></div>
-      <p class="text-muted">cols-1 md:cols-2 lg:cols-4 · responsive</p>
-      <div class="cols-1 md:cols-2 lg:cols-4 gap-2"><div class="bg-line p-2">a</div><div class="bg-line p-2">b</div><div class="bg-line p-2">c</div><div class="bg-line p-2">d</div></div>
-    </div>
-  </section>
+    <section class="stack" id="elements">
+      <h2>Elements</h2>
+      <p>Margins are reset, so the layout classes set all spacing. Form controls inherit the font, media never overflows and long code scrolls.</p>
+      <div class="bronze">
+        <form class="stack" onsubmit="return false">
+          <label class="stack" style="--gap: var(--s-1)">Name <input type="text" autocomplete="off"></label>
+          <label class="stack" style="--gap: var(--s-1)">Metal
+            <select><option>Bronze</option><option>Silver</option><option>Gold</option></select>
+          </label>
+          <label class="stack" style="--gap: var(--s-1)">Note <textarea rows="3"></textarea></label>
+          <div class="cluster"><button>Save</button><button type="reset">Reset</button></div>
+        </form>
+        <div class="stack">
+          <figure class="stack" style="--gap: var(--s-2)">
+            <img src="logo.svg" alt="The sedlex.css logo, scaled to its column">
+            <figcaption>An image fits its column.</figcaption>
+          </figure>
+          <ul><li>Three squares</li><li>One remainder</li></ul>
+          <blockquote>B = 3 + 1/B</blockquote>
+        </div>
+      </div>
+      <pre tabindex="0" aria-label="Long code line"><code>B = 3.302775637731994646559610633735247973125648286922623106355226528113583474146505222602309541009245358836…</code></pre>
+    </section>
 
-  <section class="flow-3">
-    <h2>Aspect ratios</h2>
-    <div class="cols-1 md:cols-3 gap-3 items-end font-mono text-sm">
-      <div class="flow-1"><div class="aspect-b bg-line"></div><p>aspect-b · B : 1</p></div>
-      <div class="flow-1"><div class="aspect-b1 bg-line"></div><p>aspect-b1 · (B−1) : 1</p></div>
-      <div class="flow-1"><div class="aspect-sqrt-b bg-line"></div><p>aspect-sqrt-b · √B : 1</p></div>
-    </div>
-  </section>
+    <section class="stack" id="navbars">
+      <h2>Navbars</h2>
+      <p>Two custom navbars built on <code>cluster</code>, which is a flexbox row.</p>
+      <nav class="cluster split" aria-label="Split">
+        <strong>Sed Lex</strong>
+        <div class="cluster">
+          <a href="#navbars">Work</a>
+          <a href="#navbars">About</a>
+          <a href="#navbars">Contact</a>
+        </div>
+      </nav>
+      <pre tabindex="0" aria-label="Split navbar code"><code>&lt;nav class="cluster split" aria-label="Split"&gt;
+  &lt;strong&gt;Sed Lex&lt;/strong&gt;
+  &lt;div class="cluster"&gt;
+    &lt;a href="#navbars"&gt;Work&lt;/a&gt;
+    &lt;a href="#navbars"&gt;About&lt;/a&gt;
+    &lt;a href="#navbars"&gt;Contact&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
 
-  <section class="flow-3">
-    <h2>Building blocks</h2>
-    <div class="cols-1 md:cols-b1 gap-4">
-      <article class="flow-2 border-t pt-3">
-        <h3>stack · cluster · flow</h3>
-        <p class="text-ink-2"><code class="font-mono">stack-N</code> stacks with gap N, <code class="font-mono">cluster-N</code> lines up in a wrapping row, <code class="font-mono">flow-N</code> puts space N between siblings.</p>
-        <div class="cluster-2 text-sm"><span class="border rounded-1 px-2 py-1">Quantifier</span><span class="border rounded-1 px-2 py-1">Context</span><span class="border rounded-1 px-2 py-1">Truth</span></div>
+&lt;style&gt;
+.split { justify-content: space-between; }
+&lt;/style&gt;</code></pre>
+      <nav class="cluster center" aria-label="Centred">
+        <div class="cluster">
+          <a href="#navbars">Work</a>
+          <a href="#navbars">About</a>
+        </div>
+        <strong>Sed Lex</strong>
+        <div class="cluster">
+          <a href="#navbars">Journal</a>
+          <a href="#navbars">Contact</a>
+        </div>
+      </nav>
+      <pre tabindex="0" aria-label="Centred navbar code"><code>&lt;nav class="cluster center" aria-label="Centred"&gt;
+  &lt;div class="cluster"&gt;
+    &lt;a href="#navbars"&gt;Work&lt;/a&gt;
+    &lt;a href="#navbars"&gt;About&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;strong&gt;Sed Lex&lt;/strong&gt;
+  &lt;div class="cluster"&gt;
+    &lt;a href="#navbars"&gt;Journal&lt;/a&gt;
+    &lt;a href="#navbars"&gt;Contact&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;style&gt;
+.center &gt; .cluster { flex: 1; }
+.center &gt; :last-child { justify-content: end; }
+&lt;/style&gt;</code></pre>
+    </section>
+
+    <section class="stack" id="card">
+      <h2>Card</h2>
+      <p>A custom card built on <code>stack</code>.</p>
+      <article class="stack card">
+        <h3>Bronze ratio</h3>
+        <p>Three squares and a remainder with the same ratio.</p>
+        <a href="#card">Read more</a>
       </article>
-      <aside class="flow-2 border-t pt-3">
-        <h3>Sidebar</h3>
-        <p class="text-ink-2 text-sm">This column takes 1 part of the <code class="font-mono">cols-b1</code> grid, the left one B − 1 parts.</p>
-        <p class="text-sm"><a href="#" class="underline">Underlined link</a></p>
-      </aside>
-    </div>
-  </section>
+      <pre tabindex="0" aria-label="Card code"><code>&lt;article class="stack card"&gt;
+  &lt;h3&gt;Bronze ratio&lt;/h3&gt;
+  &lt;p&gt;Three squares and a remainder with the same ratio.&lt;/p&gt;
+  &lt;a href="#card"&gt;Read more&lt;/a&gt;
+&lt;/article&gt;
 
-  <footer class="border-t pt-3 text-sm text-muted">
-    <p>Generated with <code class="font-mono">go run ./gen -o bronze.css</code>.</p>
-  </footer>
-</main>
+&lt;style&gt;
+.card { max-width: 20rem; padding: var(--s-3); border: 1px solid; }
+&lt;/style&gt;</code></pre>
+    </section>
+
+    <footer class="cluster">
+      <a href="sedlex.css">Stylesheet</a>
+      <a href="https://github.com/mistervoga/sedlex.css">GitHub</a>
+    </footer>
+  </main>
 </body>
 </html>
